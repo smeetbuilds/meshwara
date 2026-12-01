@@ -1,6 +1,6 @@
 import { Bounds, ContactShadows, Environment, Float, Lightformer } from '@react-three/drei'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import { Suspense, useEffect, useLayoutEffect, useMemo, useRef, type ReactNode, type RefObject } from 'react'
+import { Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react'
 import * as THREE from 'three'
 import type { AssetInteraction, AssetPresentation, AssetSceneKind } from '../lib/types'
 import { resolveAssetCustomization, type AssetCustomization } from '../lib/assetCustomization'
@@ -31,14 +31,14 @@ export const defaultAssetSceneTuning: AssetSceneTuning = {
   rotationY: 0,
 }
 
-function Rig({ children, enabled, strength }: { children: ReactNode; enabled: boolean; strength: number }) {
+function Rig({ children, enabled, strength, groundLocked = false }: { children: ReactNode; enabled: boolean; strength: number; groundLocked?: boolean }) {
   const ref = useRef<THREE.Group>(null)
   const { pointer } = useThree()
 
   useFrame((_, delta) => {
     if (!ref.current || !enabled) return
     ref.current.rotation.y = THREE.MathUtils.damp(ref.current.rotation.y, pointer.x * 0.18 * strength, 4.2, delta)
-    ref.current.rotation.x = THREE.MathUtils.damp(ref.current.rotation.x, pointer.y * -0.1 * strength, 4.2, delta)
+    ref.current.rotation.x = THREE.MathUtils.damp(ref.current.rotation.x, groundLocked ? 0 : pointer.y * -0.1 * strength, 4.2, delta)
   })
 
   return <group ref={ref}>{children}</group>
@@ -80,6 +80,72 @@ function Studio({ compact, quality }: { compact: boolean; quality: AssetPreviewQ
       </Environment>
     </>
   )
+}
+
+// Pilot-only studio composition: keep the other 490 authored scenes unchanged.
+const detailPilotScenes = new Set<AssetSceneKind>([
+  'architectdesklamp','benchplane','croissantstudy','fernstudy','horsebust',
+  'loungechair','mechanicalcompass','mossstonestudy','microscope','professionalsautepan',
+])
+
+/** Fit the eight world-space bounding-box corners in the camera's viewing
+ * basis. A wide, shallow product no longer reserves a tall square of space.
+ * Use the default focal length; interactive zoom/FOV remain user-controlled. */
+function PilotCamera({target, revision, compact}:{
+  target:RefObject<THREE.Group|null>; revision:string; compact:boolean
+}) {
+  const {camera, size, invalidate} = useThree()
+  useLayoutEffect(()=>{
+    if (!(camera instanceof THREE.PerspectiveCamera) || !target.current || !size.width || !size.height) return
+    target.current.updateWorldMatrix(true,true)
+    const bounds = new THREE.Box3().setFromObject(target.current,true)
+    if (bounds.isEmpty()) return
+    const center = bounds.getCenter(new THREE.Vector3())
+    const direction = new THREE.Vector3(0,.32,1).normalize()
+    const right = new THREE.Vector3(1,0,0)
+    const up = new THREE.Vector3().crossVectors(direction,right).normalize()
+    const tanV = Math.tan(THREE.MathUtils.degToRad((compact?38:34)/2))
+    const tanH = tanV*size.width/size.height
+    // Padding includes the contact shadow and modest pointer yaw.
+    const fill = compact?.72:.74
+    let distance = .25
+    for (const x of [bounds.min.x,bounds.max.x])
+      for (const y of [bounds.min.y,bounds.max.y])
+        for (const z of [bounds.min.z,bounds.max.z]) {
+          const corner = new THREE.Vector3(x,y,z).sub(center)
+          const depth = corner.dot(direction)
+          distance = Math.max(distance,depth+Math.abs(corner.dot(right))/(tanH*fill),
+            depth+Math.abs(corner.dot(up))/(tanV*fill))
+        }
+    camera.position.copy(center).addScaledVector(direction,distance)
+    camera.lookAt(center)
+    camera.updateMatrixWorld()
+    invalidate()
+  },[camera,target,revision,compact,size.width,size.height,invalidate])
+  return null
+}
+
+/** Localized, sharper near-floor occlusion for small real-world objects.
+ * Recompute on model changes and explicit orientation changes only. */
+function PilotGroundContact({target,revision}:{target:RefObject<THREE.Group|null>;revision:string}){
+  const [plane,setPlane] = useState<{x:number;y:number;z:number;width:number;height:number;far:number}|null>(null)
+  const {invalidate}=useThree()
+  useLayoutEffect(()=>{
+    if(!target.current)return
+    target.current.updateWorldMatrix(true,true)
+    const box=new THREE.Box3().setFromObject(target.current,true)
+    if(box.isEmpty())return
+    const extent=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3())
+    // Square capture covers pointer yaw without moving the floor or clipping
+    // the silhouette; shallow capture avoids a broad floating-looking blob.
+    const footprint=Math.max(.6,Math.hypot(extent.x,extent.z)*1.30)
+    setPlane({x:center.x,y:box.min.y-.008,z:center.z,width:footprint,height:footprint,
+      far:THREE.MathUtils.clamp(extent.y*.4,.18,.75)})
+    invalidate()
+  },[target,revision,invalidate])
+  if(!plane)return null
+  return <ContactShadows position={[plane.x,plane.y,plane.z]} scale={[plane.width,plane.height]}
+    opacity={.38} blur={1.35} far={plane.far} resolution={512} />
 }
 
 function FramedScene({ children, compact }: { children: ReactNode; compact: boolean }) {
@@ -165,6 +231,7 @@ export function AssetScene({
         ? [1, 1.5]
         : [1, 2]
 
+  const detailPilot = detailPilotScenes.has(kind) && presentation !== 'Floating'
   const groundTarget = useRef<THREE.Group>(null)
   const groundRevision = JSON.stringify([kind, tuning.rotationY, resolvedCustomization])
   const sceneObject = (
@@ -184,7 +251,7 @@ export function AssetScene({
       </Float>
     </Rig>
   ) : presentation === 'Grounded' ? (
-    <Rig enabled={pointerActive} strength={tuning.pointerStrength}>{sceneObject}</Rig>
+    <Rig enabled={pointerActive} strength={tuning.pointerStrength} groundLocked={detailPilot}>{sceneObject}</Rig>
   ) : sceneObject
 
   return (
@@ -204,11 +271,15 @@ export function AssetScene({
         {!compact && <CameraTuner fov={tuning.cameraFov} zoom={tuning.cameraZoom} />}
         {!compact && <RendererTuner exposure={tuning.exposure} />}
         <Studio compact={compact} quality={quality} />
-        <FramedScene compact={compact}>
+        {detailPilot ? <>
           <group ref={groundTarget} rotation-y={THREE.MathUtils.degToRad(tuning.rotationY)}>{content}</group>
-        </FramedScene>
-        {!compact && presentation === 'Grounded' && <GroundContact target={groundTarget} revision={groundRevision} />}
-        {!compact && presentation !== 'Floating' && presentation !== 'Grounded' && (
+          <PilotCamera target={groundTarget} revision={groundRevision} compact={compact} />
+          {!compact && <PilotGroundContact target={groundTarget} revision={groundRevision} />}
+        </> : <FramedScene compact={compact}>
+          <group ref={groundTarget} rotation-y={THREE.MathUtils.degToRad(tuning.rotationY)}>{content}</group>
+        </FramedScene>}
+        {!detailPilot && !compact && presentation === 'Grounded' && <GroundContact target={groundTarget} revision={groundRevision} />}
+        {!detailPilot && !compact && presentation !== 'Floating' && presentation !== 'Grounded' && (
           <ContactShadows position={[0, -1.48, 0]} opacity={0.22} scale={8} blur={2.8} far={3.2} resolution={512} />
         )}
       </Suspense>
