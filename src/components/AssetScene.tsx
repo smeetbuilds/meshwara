@@ -44,7 +44,7 @@ function Rig({ children, enabled, strength, groundLocked = false }: { children: 
   return <group ref={ref}>{children}</group>
 }
 
-function Studio({ compact, quality }: { compact: boolean; quality: AssetPreviewQuality }) {
+function Studio({ compact, quality, detailPilot }: { compact: boolean; quality: AssetPreviewQuality; detailPilot: boolean }) {
   if (compact) {
     return (
       <>
@@ -65,6 +65,23 @@ function Studio({ compact, quality }: { compact: boolean; quality: AssetPreviewQ
   }
 
   const environmentResolution = quality === 'efficient' ? 96 : quality === 'balanced' ? 128 : 160
+
+  // Reference-mesh studio: controlled fill and larger reflection panels
+  // preserve material contrast instead of illuminating every surface equally.
+  if (detailPilot) return (
+    <>
+      <hemisphereLight color="#fffaf2" groundColor="#a8a29a" intensity={.70} />
+      <directionalLight position={[4,6,3]} intensity={2.35} color="#fff4e5" />
+      <directionalLight position={[-4,2,-3]} intensity={.72} color="#edf4ff" />
+      <pointLight position={[0,1,4]} intensity={.28} distance={8} />
+      <Environment resolution={environmentResolution} frames={1}>
+        <Lightformer intensity={4.0} position={[0,5,-2]} scale={[8,3,1]} />
+        <Lightformer intensity={2.5} position={[-5,1,2]} rotation-y={Math.PI/2} scale={[5,3,1]} />
+        <Lightformer intensity={1.6} position={[5,0,1]} rotation-y={-Math.PI/2} scale={[4,2,1]} />
+        <Lightformer intensity={.65} position={[0,-3,2]} rotation-x={Math.PI/2} scale={[5,3,1]} />
+      </Environment>
+    </>
+  )
 
   return (
     <>
@@ -138,14 +155,14 @@ function PilotGroundContact({target,revision}:{target:RefObject<THREE.Group|null
     const extent=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3())
     // Square capture covers pointer yaw without moving the floor or clipping
     // the silhouette; shallow capture avoids a broad floating-looking blob.
-    const footprint=Math.max(.6,Math.hypot(extent.x,extent.z)*1.30)
+    const footprint=Math.max(.6,Math.hypot(extent.x,extent.z)*1.42)
     setPlane({x:center.x,y:box.min.y-.008,z:center.z,width:footprint,height:footprint,
-      far:THREE.MathUtils.clamp(extent.y*.4,.18,.75)})
+      far:THREE.MathUtils.clamp(extent.y*.90+.18,.35,2.6)})
     invalidate()
   },[target,revision,invalidate])
   if(!plane)return null
   return <ContactShadows position={[plane.x,plane.y,plane.z]} scale={[plane.width,plane.height]}
-    opacity={.38} blur={1.35} far={plane.far} resolution={512} />
+    opacity={.56} blur={1.85} far={plane.far} resolution={512} />
 }
 
 function FramedScene({ children, compact }: { children: ReactNode; compact: boolean }) {
@@ -270,7 +287,7 @@ export function AssetScene({
       <Suspense fallback={null}>
         {!compact && <CameraTuner fov={tuning.cameraFov} zoom={tuning.cameraZoom} />}
         {!compact && <RendererTuner exposure={tuning.exposure} />}
-        <Studio compact={compact} quality={quality} />
+        <Studio compact={compact} quality={quality} detailPilot={detailPilot} />
         {detailPilot ? <>
           <group ref={groundTarget} rotation-y={THREE.MathUtils.degToRad(tuning.rotationY)}>{content}</group>
           <PilotCamera target={groundTarget} revision={groundRevision} compact={compact} />
