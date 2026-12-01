@@ -44,6 +44,8 @@ const curated={
  'torque-wrench':'ratchet_wrench',
  'artisan-bread-basket':'wicker_basket_01',
  'pendant-cluster':'modern_ceiling_lamp_01',
+ 'daybed':'vintage_day_bed',
+ 'room-divider':'chinese_screen_panels',
 }
 const pinnedPath='src/data/cc0Models.json'
 const bootstrap=process.argv.includes('--bootstrap')
@@ -122,7 +124,7 @@ for(const slug of selections){
  const id=curated[slug]
  const prior=registry[slug]
  const upgrading=upgradeTextures&&prior?.textureResolution!=='2k'
- const resolution=upgrading?'2k':prior?.textureResolution??'1k'
+ const resolution=upgrading?'2k':prior?.textureResolution??(['daybed','room-divider'].includes(slug)?'2k':'1k')
  if(upgrading&&(!prior||prior.providerAssetId!==id))throw Error('Missing existing model pin '+slug)
  if(!['1k','2k'].includes(resolution))throw Error('Unsupported pinned texture resolution')
  const modelPath=resolve('public/models/cc0',slug+'.glb')

@@ -49,6 +49,8 @@ const selections=[
   {slug:'moss-stone-study',title:'Moss Stone Study'},
   {slug:'precision-microscope',title:'Precision Microscope'},
   {slug:'professional-saute-pan',title:'Aged Brass Cooking Pan'},
+  {slug:'daybed',title:'Daybed'},
+  {slug:'room-divider',title:'Room Divider'},
 ] as const
 
 /**

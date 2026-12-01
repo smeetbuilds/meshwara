@@ -103,6 +103,7 @@ function Studio({ compact, quality, detailPilot }: { compact: boolean; quality: 
 const detailPilotScenes = new Set<AssetSceneKind>([
   'architectdesklamp','benchplane','croissantstudy','fernstudy','horsebust',
   'loungechair','mechanicalcompass','mossstonestudy','microscope','professionalsautepan',
+  'daybed','roomdivider',
 ])
 
 /** Fit the eight world-space bounding-box corners in the camera's viewing

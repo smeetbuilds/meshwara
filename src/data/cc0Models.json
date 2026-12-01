@@ -439,6 +439,50 @@
     "sourcePolycount": 1990,
     "textureResolution": "2k"
   },
+  "daybed": {
+    "provider": "Poly Haven",
+    "providerAssetId": "vintage_day_bed",
+    "sourceUrl": "https://polyhaven.com/a/vintage_day_bed",
+    "license": "CC0-1.0",
+    "path": "/models/cc0/daybed.glb",
+    "sha256": "71fb118699826121a9b12c2adc9865f119a17778f69ba43de91c788d04160d50",
+    "bytes": 8806704,
+    "meshes": 1,
+    "materials": 1,
+    "images": 3,
+    "sourceFiles": [
+      {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/vintage_day_bed/vintage_day_bed_2k.gltf",
+        "size": 2791,
+        "md5": "665ddf5fba4966d47ea851eacf175d80"
+      },
+      {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/vintage_day_bed/vintage_day_bed_nor_gl_2k.jpg",
+        "size": 3298837,
+        "md5": "2d90879331addc16bfb5e86ee71072bb"
+      },
+      {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/vintage_day_bed/vintage_day_bed_diff_2k.jpg",
+        "size": 2915898,
+        "md5": "c9c553f50b151ab1db321a9d7f7c3cd1"
+      },
+      {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/vintage_day_bed/vintage_day_bed_arm_2k.jpg",
+        "size": 2509885,
+        "md5": "4e246ffb4467353b4b163156dba26422"
+      },
+      {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/vintage_day_bed/vintage_day_bed.bin",
+        "size": 80292,
+        "md5": "845d084810f5361db23508b3903a0d45"
+      }
+    ],
+    "originalAuthors": [
+      "Aron Łyczek"
+    ],
+    "sourcePolycount": 2715,
+    "textureResolution": "2k"
+  },
   "desert-boulder-study": {
     "provider": "Poly Haven",
     "providerAssetId": "boulder_01",
@@ -1400,6 +1444,50 @@
       "Jenelle van Heerden"
     ],
     "sourcePolycount": 76590
+  },
+  "room-divider": {
+    "provider": "Poly Haven",
+    "providerAssetId": "chinese_screen_panels",
+    "sourceUrl": "https://polyhaven.com/a/chinese_screen_panels",
+    "license": "CC0-1.0",
+    "path": "/models/cc0/room-divider.glb",
+    "sha256": "8619378ae1967e9733cc4e891dae92a2288ae3b70a5255e8d62b99c078ad7c3f",
+    "bytes": 6307304,
+    "meshes": 2,
+    "materials": 1,
+    "images": 3,
+    "sourceFiles": [
+      {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/chinese_screen_panels/chinese_screen_panels_2k.gltf",
+        "size": 4225,
+        "md5": "8e2def3c007a7b8d6216f70a3e5db647"
+      },
+      {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/chinese_screen_panels/chinese_screen_panels_nor_gl_2k.jpg",
+        "size": 1667117,
+        "md5": "3c91fd9bfd2ec89165b7e4d725cad79b"
+      },
+      {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/chinese_screen_panels/chinese_screen_panels_diff_2k.jpg",
+        "size": 2496906,
+        "md5": "d31518c166b7dabfb0ba16a00669f25e"
+      },
+      {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/chinese_screen_panels/chinese_screen_panels_arm_2k.jpg",
+        "size": 2104738,
+        "md5": "5ed68d24ca62e97ec19184f3d557b986"
+      },
+      {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/chinese_screen_panels/chinese_screen_panels.bin",
+        "size": 35936,
+        "md5": "f3ec2d7d0c14165e764e930112a31616"
+      }
+    ],
+    "originalAuthors": [
+      "Kirill Sannikov"
+    ],
+    "sourcePolycount": 784,
+    "textureResolution": "2k"
   },
   "sculpted-armchair": {
     "provider": "Poly Haven",

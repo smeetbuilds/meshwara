@@ -1361,9 +1361,9 @@ export const assets: AssetRecord[] = [
   },
   {
     slug: 'daybed', index: '227', name: 'Daybed', category: 'Furniture', subcategory: 'Seating', scene: 'daybed',
-    blurb: 'A low daybed with upholstered platform, cylindrical bolster and slim architectural feet.',
-    description: 'A MESHVARA seating asset built as a self-contained Three.js composition with authored proportions, deterministic detail and responsive presentation.',
-    tags: ['Daybed', 'Lounge', 'Furniture'], complexity: 'Balanced', interaction: 'Pointer', sourceType: 'Procedural', formats: ['TSX', 'Three.js'], presentation: 'Grounded', accent: '#b08e73', download: '/downloads/daybed.zip', new: true,
+    blurb: 'A vintage wooden daybed with worn carved details, a soft cushion, pillow and draped floral quilt.',
+    description: 'Original vintage day bed by Aron Lyczek for Poly Haven, with its authored CC0 geometry and embedded 2K PBR surface maps. Includes a self-contained GLB and Three.js scene wrapper.',
+    tags: ['Daybed','Vintage','Furniture'], complexity: 'Balanced', interaction: 'Pointer', sourceType: 'Hybrid', formats: ['GLB', 'TSX'], presentation: 'Grounded', accent: '#b08e73', download: '/downloads/daybed.zip', new: true,
   },
   {
     slug: 'arc-wall-sconce', index: '228', name: 'Arc Wall Sconce', category: 'Furniture', subcategory: 'Lighting', scene: 'arcwallsconce',
@@ -1379,9 +1379,9 @@ export const assets: AssetRecord[] = [
   },
   {
     slug: 'room-divider', index: '230', name: 'Room Divider', category: 'Furniture', subcategory: 'Interior Objects', scene: 'roomdivider',
-    blurb: 'A freestanding room divider with rhythmic timber fins and a weighted linear base.',
-    description: 'A MESHVARA interior objects asset built as a self-contained Three.js composition with authored proportions, deterministic detail and responsive presentation.',
-    tags: ['Divider', 'Interior', 'Furniture'], complexity: 'Balanced', interaction: 'Idle', sourceType: 'Procedural', formats: ['TSX', 'Three.js'], presentation: 'Static', accent: '#9b806a', download: '/downloads/room-divider.zip', new: true,
+    blurb: 'An antique wooden room divider with painted decorative panels, ornate framing and aged patina.',
+    description: 'Original Chinese Screen Panels by Kirill Sannikov for Poly Haven, with its authored CC0 geometry and embedded 2K PBR textures. Includes a self-contained GLB and Three.js scene wrapper.',
+    tags: ['Divider','Painted Wood','Furniture'], complexity: 'Balanced', interaction: 'Idle', sourceType: 'Hybrid', formats: ['GLB', 'TSX'], presentation: 'Static', accent: '#9b806a', download: '/downloads/room-divider.zip', new: true,
   },
   {
     slug: 'museum-stair', index: '231', name: 'Museum Stair', category: 'Architecture', subcategory: 'Interior', scene: 'museumstair',
