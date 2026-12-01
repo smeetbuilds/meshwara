@@ -47,8 +47,14 @@ const curated={
 }
 const pinnedPath='src/data/cc0Models.json'
 const bootstrap=process.argv.includes('--bootstrap')
+// Explicit, narrow resolution migration: existing identities and mesh binary
+// hashes must survive unchanged. Normal builds use the committed pin only.
+const detailPilot=new Set(['croissant-study','fern-study','bench-plane','lounge-chair','horse-bust','moss-stone-study','precision-microscope','architect-desk-lamp','mechanical-compass','professional-saute-pan'])
+const upgradeTextures=process.argv.includes('--upgrade-textures')
+if(upgradeTextures&&!bootstrap)throw Error('Texture upgrade requires explicit bootstrap')
 const targetSlugs=process.argv.filter(x=>x in curated)
-const selections=targetSlugs.length?targetSlugs:Object.keys(curated)
+const selections=targetSlugs.length?targetSlugs:upgradeTextures?[...detailPilot]:Object.keys(curated)
+if(upgradeTextures&&selections.some(slug=>!detailPilot.has(slug)))throw Error('Texture upgrade outside pilot')
 const registry=await (async()=>{try{return JSON.parse(await readFile(pinnedPath,'utf8'))}catch(err){if(err.code!=='ENOENT')throw err;return {}}})()
 const hash=(data,alg='sha256')=>createHash(alg).update(data).digest('hex')
 const safeUrl=u=>{const x=new URL(u);if(x.protocol!=='https:'||!['api.polyhaven.com','dl.polyhaven.org'].includes(x.hostname)||x.hostname==='dl.polyhaven.org'&&!x.pathname.startsWith('/file/ph-assets/Models/'))throw Error('Unapproved source URL');return u}
@@ -114,15 +120,20 @@ function packGltf(input,source){
 }
 for(const slug of selections){
  const id=curated[slug]
+ const prior=registry[slug]
+ const upgrading=upgradeTextures&&prior?.textureResolution!=='2k'
+ const resolution=upgrading?'2k':prior?.textureResolution??'1k'
+ if(upgrading&&(!prior||prior.providerAssetId!==id))throw Error('Missing existing model pin '+slug)
+ if(!['1k','2k'].includes(resolution))throw Error('Unsupported pinned texture resolution')
  const modelPath=resolve('public/models/cc0',slug+'.glb')
  try{
   const cached=await readFile(modelPath)
-  if(registry[slug]&&cached.length===registry[slug].bytes&&hash(cached)===registry[slug].sha256){console.log('Verified cached CC0 '+slug);continue}
-  throw Error('Corrupted cached model '+slug)
+  if(!prior||cached.length!==prior.bytes||hash(cached)!==prior.sha256)throw Error('Corrupted cached model '+slug)
+  if(!upgrading){console.log('Verified cached CC0 '+slug);continue}
  }catch(err){if(err.code!=='ENOENT')throw err}
  if(!registry[slug]&&!bootstrap)throw Error('Unpinned model import blocked '+slug)
  const data=JSON.parse((await load('https://api.polyhaven.com/files/'+id,1024*1024)).toString('utf8'))
- const info=data.gltf?.['1k']?.gltf
+ const info=data.gltf?.[resolution]?.gltf
  if(!info?.url||!info?.md5||!info?.include)throw Error('Missing official source references '+id)
  const text=await load(info.url,1024*1024)
  if(hash(text,'md5')!==info.md5)throw Error('Original source MD5 mismatch')
@@ -132,6 +143,12 @@ for(const slug of selections){
   const bytes=await load(file.url)
   if(bytes.length!==file.size||hash(bytes,'md5')!==file.md5)throw Error('Original texture/binary mismatch '+name)
   resources.set(name,bytes);records.push({url:file.url,size:bytes.length,md5:file.md5})
+ }
+ if(upgrading){
+  const oldGeometry=prior.sourceFiles.filter(f=>f.url.endsWith('.bin')).map(f=>f.md5).sort()
+  const newGeometry=records.filter(f=>f.url.endsWith('.bin')).map(f=>f.md5).sort()
+  if(!oldGeometry.length||JSON.stringify(oldGeometry)!==JSON.stringify(newGeometry))
+   throw Error('Geometry identity changed during texture migration '+slug)
  }
  const built=packGltf(JSON.parse(text.toString('utf8')),resources)
  if(built.buffer.length>18*1024*1024)throw Error('Model binary budget exceeded')
@@ -145,8 +162,8 @@ for(const slug of selections){
   throw Error('Model provenance or mobile polygon budget failed '+slug)
  const value={provider:'Poly Haven',providerAssetId:id,sourceUrl:'https://polyhaven.com/a/'+id,license:'CC0-1.0',
   path:'/models/cc0/'+slug+'.glb',sha256:hash(built.buffer),bytes:built.buffer.length,
-  meshes:built.meshes,materials:built.materials,images:built.images,sourceFiles:records,originalAuthors:authors,sourcePolycount:polycount}
- if(registry[slug]&&registry[slug].sha256!==value.sha256)throw Error('Model SHA differs from repository pin for '+slug)
+  meshes:built.meshes,materials:built.materials,images:built.images,sourceFiles:records,originalAuthors:authors,sourcePolycount:polycount,...(resolution==='2k'?{textureResolution:resolution}:{})}
+ if(prior&&!upgrading&&prior.sha256!==value.sha256)throw Error('Model SHA differs from repository pin for '+slug)
  await mkdir(dirname(modelPath),{recursive:true})
  await writeFile(modelPath,built.buffer)
  registry[slug]=value

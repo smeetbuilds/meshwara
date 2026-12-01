@@ -10,6 +10,9 @@ const portableHelper=await readFile('src/components/geometry/CC0Mesh.tsx')
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex')
 const curated = new Set(['fern-study','croissant-study','dining-table','lounge-chair','desert-boulder-study','rock-formation','precision-microscope','bench-plane','cordless-drill','architect-desk-lamp','lounge-ottoman','tea-service','nested-side-table-pair','rangefinder-camera','bar-stool','optical-frames','mechanical-compass','brass-wall-sconce','monocoque-chair','bedside-table','open-frame-shelving','counter-height-stool','cafe-side-chair','sculpted-armchair','timber-bench','moss-stone-study','writing-desk','stone-coffee-table','three-drawer-chest','stone-pedestal-table','horse-bust','studio-laptop','floor-mirror','research-microscope-pro','professional-saute-pan','fluted-console-cabinet','lion-form-study','succulent-arrangement','torque-wrench','artisan-bread-basket','pendant-cluster'])
 assert.equal(Object.keys(source).length, 41, 'All curated PBR sources should be pinned')
+const detailPilot=new Set(['croissant-study','fern-study','bench-plane','lounge-chair','horse-bust','moss-stone-study','precision-microscope','architect-desk-lamp','mechanical-compass','professional-saute-pan'])
+assert.deepEqual(new Set(Object.entries(source).filter(([,v])=>v.textureResolution==='2k').map(([slug])=>slug)),detailPilot,'Pilot resolution pins changed')
+
 for (const [slug, record] of Object.entries(source)) {
   assert.ok(curated.has(slug), 'Unexpected third-party asset source: '+slug)
   assert.equal(record.license, 'CC0-1.0')
@@ -43,6 +46,27 @@ for (const [slug, record] of Object.entries(source)) {
   assert.equal(gltf.materials?.length, record.materials)
   assert.equal(gltf.images?.length, record.images)
   assert.equal(gltf.buffers?.length, 1)
+  if(detailPilot.has(slug)){
+    // JPEG and PNG headers contain the actual embedded pixel dimensions.
+    for(const image of gltf.images){
+      const view=gltf.bufferViews[image.bufferView]
+      const pixels=bytes.subarray(binOffset+8+(view.byteOffset||0),binOffset+8+(view.byteOffset||0)+view.byteLength)
+      let width=0,height=0
+      if(image.mimeType==='image/png'){
+        width=pixels.readUInt32BE(16);height=pixels.readUInt32BE(20)
+      }else if(image.mimeType==='image/jpeg'){
+        let at=2
+        while(at+8<pixels.length){
+          if(pixels[at]!==255)break
+          const marker=pixels[at+1]
+          if([0xc0,0xc1,0xc2,0xc3].includes(marker)){height=pixels.readUInt16BE(at+5);width=pixels.readUInt16BE(at+7);break}
+          if(marker===0xda||marker===0xd9)break
+          const len=pixels.readUInt16BE(at+2);if(len<2)break;at+=2+len
+        }
+      }
+      assert.ok(Math.max(width,height)===2048,'Pilot texture is not 2K: '+slug+' '+width+'x'+height)
+    }
+  }
   assert.ok(gltf.images.every(image => image.uri == null &&
     Number.isInteger(image.bufferView) && image.mimeType?.startsWith('image/')))
   assert.ok(gltf.bufferViews.every(view =>

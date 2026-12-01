@@ -5,43 +5,44 @@
     "sourceUrl": "https://polyhaven.com/a/desk_lamp_arm_01",
     "license": "CC0-1.0",
     "path": "/models/cc0/architect-desk-lamp.glb",
-    "sha256": "f76c78c105ea7dca2569e47cd0f61666be29d0c10985a3262da4accc4899386a",
-    "bytes": 2874264,
+    "sha256": "86afc750a271afee4e2c69fa624c408446affdf14790dc68643e5fa2a496be98",
+    "bytes": 8471304,
     "meshes": 1,
     "materials": 2,
     "images": 3,
     "sourceFiles": [
       {
-        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/desk_lamp_arm_01/desk_lamp_arm_01_1k.gltf",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/desk_lamp_arm_01/desk_lamp_arm_01_2k.gltf",
         "size": 4453,
-        "md5": "29b204485d30e66ee3f183ef45bf4bb3"
+        "md5": "93587e189642dc55cd6567703dc88fd6"
       },
       {
-        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/desk_lamp_arm_01/desk_lamp_arm_01_nor_gl_1k.jpg",
-        "size": 651826,
-        "md5": "5aabbfe920ea6726d5299be7d6224551"
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/desk_lamp_arm_01/desk_lamp_arm_01_nor_gl_2k.jpg",
+        "size": 2491219,
+        "md5": "f576a49c0203d1115fd4fb4b68f0548c"
       },
       {
-        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/desk_lamp_arm_01/desk_lamp_arm_01_arm_1k.jpg",
-        "size": 780379,
-        "md5": "0b887af80f561216baa3da94d001d51a"
-      },
-      {
-        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/desk_lamp_arm_01/desk_lamp_arm_01_diff_1k.jpg",
-        "size": 702522,
-        "md5": "a5c1bf5465da39ca6ca9039dd4e3fd66"
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/desk_lamp_arm_01/desk_lamp_arm_01_diff_2k.jpg",
+        "size": 2438937,
+        "md5": "18b2a20186590642bf99537784bdc414"
       },
       {
         "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/desk_lamp_arm_01/desk_lamp_arm_01.bin",
         "size": 736804,
         "md5": "29ffa5bb6bee35b066e46073124fee1a"
+      },
+      {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/desk_lamp_arm_01/desk_lamp_arm_01_arm_2k.jpg",
+        "size": 2801607,
+        "md5": "7f4335c90f5be6ac9d9e0073a12cc7e5"
       }
     ],
     "originalAuthors": [
       "Kuutti Siitonen",
       "Yann Kervran"
     ],
-    "sourcePolycount": 25710
+    "sourcePolycount": 25710,
+    "textureResolution": "2k"
   },
   "artisan-bread-basket": {
     "provider": "Poly Haven",
@@ -178,42 +179,43 @@
     "sourceUrl": "https://polyhaven.com/a/hand_plane_no4",
     "license": "CC0-1.0",
     "path": "/models/cc0/bench-plane.glb",
-    "sha256": "2557b1c565f347266fcf745b316b7063b6924c3859fbd91f98d8eb1526d0e0d9",
-    "bytes": 2551168,
+    "sha256": "f776e5c1983b432ce7bd78ea0199554f12269e05df174237127b36a3e5f30214",
+    "bytes": 9322084,
     "meshes": 1,
     "materials": 1,
     "images": 3,
     "sourceFiles": [
       {
-        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/hand_plane_no4/hand_plane_no4_1k.gltf",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/hand_plane_no4/hand_plane_no4_2k.gltf",
         "size": 2917,
-        "md5": "b55927f3de30b83c6dd1761f92a1206d"
+        "md5": "4b15e5c5a65a148f2e5ac4b82be1d841"
       },
       {
-        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/hand_plane_no4/hand_plane_no4_diff_1k.jpg",
-        "size": 733120,
-        "md5": "fb9fa732a71e8fd39daedb78e0d551a1"
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/hand_plane_no4/hand_plane_no4_arm_2k.jpg",
+        "size": 2541071,
+        "md5": "dfbeb016294aa92402dd628395a2ba2e"
       },
       {
-        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/hand_plane_no4/hand_plane_no4_arm_1k.jpg",
-        "size": 711004,
-        "md5": "cc5885ccbbc6bd3b1a3799946426d2e7"
-      },
-      {
-        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/hand_plane_no4/hand_plane_no4_nor_gl_1k.jpg",
-        "size": 875917,
-        "md5": "1125b3d2e2541b1bb80296dfa0563a38"
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/hand_plane_no4/hand_plane_no4_diff_2k.jpg",
+        "size": 2805305,
+        "md5": "8d6f14dcb42a4f5ac2555bd7738c9619"
       },
       {
         "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/hand_plane_no4/hand_plane_no4.bin",
         "size": 229256,
         "md5": "100169419da665726938e1a5bcc24121"
+      },
+      {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/hand_plane_no4/hand_plane_no4_nor_gl_2k.jpg",
+        "size": 3744573,
+        "md5": "eeb1835654ccea5ebebc87083f3ccd8c"
       }
     ],
     "originalAuthors": [
       "Satyaki Mandal"
     ],
-    "sourcePolycount": 8220
+    "sourcePolycount": 8220,
+    "textureResolution": "2k"
   },
   "brass-wall-sconce": {
     "provider": "Poly Haven",
@@ -398,26 +400,21 @@
     "sourceUrl": "https://polyhaven.com/a/croissant",
     "license": "CC0-1.0",
     "path": "/models/cc0/croissant-study.glb",
-    "sha256": "5c80475c9c03d503cee1c491487d7840c6fe98f05ed3628fd8ad7312a936d295",
-    "bytes": 2097812,
+    "sha256": "e22d0dc4374b7d1ac9bde4a1ebcb9131b8b403c3f8322413684ce08a2872a17c",
+    "bytes": 6931404,
     "meshes": 1,
     "materials": 1,
     "images": 3,
     "sourceFiles": [
       {
-        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/croissant/croissant_1k.gltf",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/croissant/croissant_2k.gltf",
         "size": 2680,
-        "md5": "03127b1168ad97dd71f52032a286248f"
+        "md5": "10a51b2b36f47e9291b2c51a4dfc7a32"
       },
       {
-        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/croissant/croissant_nor_gl_1k.jpg",
-        "size": 844912,
-        "md5": "adc1a59a97372d92926e40b06e35f39e"
-      },
-      {
-        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/croissant/croissant_diff_1k.jpg",
-        "size": 573933,
-        "md5": "4c60b005947f78e0b8049b017a5ce87d"
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/croissant/croissant_diff_2k.jpg",
+        "size": 1825723,
+        "md5": "ee68d4ad86fc74b0c4c372e969a66e28"
       },
       {
         "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/croissant/croissant.bin",
@@ -425,16 +422,22 @@
         "md5": "8d343f5c5ea635334c05bd74a7f13fab"
       },
       {
-        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/croissant/croissant_arm_1k.jpg",
-        "size": 632316,
-        "md5": "816e24b4ef3357893348ec279720786d"
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/croissant/croissant_nor_gl_2k.jpg",
+        "size": 2925439,
+        "md5": "3b6dfa99a60aa83a0869c491eb47885b"
+      },
+      {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/croissant/croissant_arm_2k.jpg",
+        "size": 2133588,
+        "md5": "f04f5a228304357276ba0e36fc7b808d"
       }
     ],
     "originalAuthors": [
       "Dario Barresi",
       "Greg Zaal"
     ],
-    "sourcePolycount": 1990
+    "sourcePolycount": 1990,
+    "textureResolution": "2k"
   },
   "desert-boulder-study": {
     "provider": "Poly Haven",
@@ -528,43 +531,44 @@
     "sourceUrl": "https://polyhaven.com/a/fern_02",
     "license": "CC0-1.0",
     "path": "/models/cc0/fern-study.glb",
-    "sha256": "68b47695e77263eaf2294ed7431255793b54fe5165aece19ace01637b24e6808",
-    "bytes": 1143580,
+    "sha256": "b6334a8d7e3b111020d519310a3c9213ff4316c34c3351b1d028d06b522d68fc",
+    "bytes": 3390468,
     "meshes": 4,
     "materials": 1,
     "images": 3,
     "sourceFiles": [
       {
-        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/fern_02/fern_02_1k.gltf",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/fern_02/fern_02_2k.gltf",
         "size": 6899,
-        "md5": "cf276874d37bfb73c299504a6b355b77"
+        "md5": "904c73900125e017f5e76ac1cdd906fe"
       },
       {
-        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/fern_02/fern_02_arm_1k.jpg",
-        "size": 280359,
-        "md5": "1bbb2b22951f450720d28e17d93a2987"
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/fern_02/fern_02_diff_2k.jpg",
+        "size": 993703,
+        "md5": "ba8bbb9dc9ff55bdc081565cd926d776"
       },
       {
-        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/fern_02/fern_02_diff_1k.jpg",
-        "size": 315705,
-        "md5": "82c18a6cfd5ae91c37c0e078f591181c"
-      },
-      {
-        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/fern_02/fern_02_nor_gl_1k.jpg",
-        "size": 367222,
-        "md5": "43aed63dff79554f6064627515afd9d7"
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/fern_02/fern_02_arm_2k.jpg",
+        "size": 850856,
+        "md5": "7f7b46e813a3cb4811405191de0ecdce"
       },
       {
         "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/fern_02/fern_02.bin",
         "size": 176176,
         "md5": "c061e9255f7d36ae9ce0e92ef3e100b2"
+      },
+      {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/fern_02/fern_02_nor_gl_2k.jpg",
+        "size": 1365615,
+        "md5": "00936dff4661dc9fe1f2fbe6c000615a"
       }
     ],
     "originalAuthors": [
       "Rico Cilliers",
       "Rob Tuytel"
     ],
-    "sourcePolycount": 6232
+    "sourcePolycount": 6232,
+    "textureResolution": "2k"
   },
   "floor-mirror": {
     "provider": "Poly Haven",
@@ -678,31 +682,31 @@
     "sourceUrl": "https://polyhaven.com/a/horse_head",
     "license": "CC0-1.0",
     "path": "/models/cc0/horse-bust.glb",
-    "sha256": "b900c19d25057f67ba3bccdffbe9041b9a137d56393ee725993520c09091b517",
-    "bytes": 1764328,
+    "sha256": "d1d227a09aababd8cb8bb09efd7f7d98daffd3c08947cd39127688dedf2440c7",
+    "bytes": 5368724,
     "meshes": 1,
     "materials": 1,
     "images": 3,
     "sourceFiles": [
       {
-        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/horse_head/horse_head_1k.gltf",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/horse_head/horse_head_2k.gltf",
         "size": 2755,
-        "md5": "a7449aef8ccad7c8e270250985f73b72"
+        "md5": "2791e4dbda0f624b7fd583bb08466a9c"
       },
       {
-        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/horse_head/horse_head_nor_gl_1k.jpg",
-        "size": 437446,
-        "md5": "6ae8e9adab4865c46047a44a8287d902"
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/horse_head/horse_head_nor_gl_2k.jpg",
+        "size": 1413531,
+        "md5": "b30c00d97d46030bfd6cd83f4b777c12"
       },
       {
-        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/horse_head/horse_head_diff_1k.jpg",
-        "size": 511649,
-        "md5": "0dc78f41f6272eecc6cbddb937e1a3c2"
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/horse_head/horse_head_diff_2k.jpg",
+        "size": 1795897,
+        "md5": "c04db00a476b9f9b7333fe99012fef0d"
       },
       {
-        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/horse_head/horse_head_arm_1k.jpg",
-        "size": 520190,
-        "md5": "ef29c3831aa2640ba941d31c5e44f711"
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/horse_head/horse_head_arm_2k.jpg",
+        "size": 1864250,
+        "md5": "d754d218921f67c92acab2ce7df171dd"
       },
       {
         "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/horse_head/horse_head.bin",
@@ -713,7 +717,8 @@
     "originalAuthors": [
       "Tina"
     ],
-    "sourcePolycount": 12068
+    "sourcePolycount": 12068,
+    "textureResolution": "2k"
   },
   "lion-form-study": {
     "provider": "Poly Haven",
@@ -764,31 +769,31 @@
     "sourceUrl": "https://polyhaven.com/a/mid_century_lounge_chair",
     "license": "CC0-1.0",
     "path": "/models/cc0/lounge-chair.glb",
-    "sha256": "32f5545bbb2c9ed32007a76c3e5052c80c89b1c5e7eb0fb1276b251541e2532d",
-    "bytes": 2085976,
+    "sha256": "82ca1efc8f30f88dc2d569400d36824014235bfebf89ecd8707ffc525ff59991",
+    "bytes": 7740024,
     "meshes": 1,
     "materials": 1,
     "images": 3,
     "sourceFiles": [
       {
-        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/mid_century_lounge_chair/mid_century_lounge_chair_1k.gltf",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/mid_century_lounge_chair/mid_century_lounge_chair_2k.gltf",
         "size": 2884,
-        "md5": "474bed17d25e794f39e60d1748dafcc6"
+        "md5": "0c51ce1efaf9d2a6b96076fa291990a9"
       },
       {
-        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/mid_century_lounge_chair/mid_century_lounge_chair_nor_gl_1k.jpg",
-        "size": 648960,
-        "md5": "2caa258ba4e50a6be6533ac9ff96587e"
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/mid_century_lounge_chair/mid_century_lounge_chair_nor_gl_2k.jpg",
+        "size": 2646290,
+        "md5": "fccce25a26792f315b2aaa548e1e175f"
       },
       {
-        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/mid_century_lounge_chair/mid_century_lounge_chair_diff_1k.jpg",
-        "size": 627298,
-        "md5": "7ab2bc1b5ac85a7664a82eedf6c85dde"
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/mid_century_lounge_chair/mid_century_lounge_chair_diff_2k.jpg",
+        "size": 2444450,
+        "md5": "c6b759bcd7a6bbe10b440184943355bd"
       },
       {
-        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/mid_century_lounge_chair/mid_century_lounge_chair_arm_1k.jpg",
-        "size": 636493,
-        "md5": "a0a839c4ae18eb06a5ececc72c0e066f"
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/mid_century_lounge_chair/mid_century_lounge_chair_arm_2k.jpg",
+        "size": 2476056,
+        "md5": "ab5ac337a69816af00923d7e6615e527"
       },
       {
         "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/mid_century_lounge_chair/mid_century_lounge_chair.bin",
@@ -799,7 +804,8 @@
     "originalAuthors": [
       "Kuutti Siitonen"
     ],
-    "sourcePolycount": 6148
+    "sourcePolycount": 6148,
+    "textureResolution": "2k"
   },
   "lounge-ottoman": {
     "provider": "Poly Haven",
@@ -850,31 +856,31 @@
     "sourceUrl": "https://polyhaven.com/a/seadogs_compass",
     "license": "CC0-1.0",
     "path": "/models/cc0/mechanical-compass.glb",
-    "sha256": "2795863639dca8bc65a7df8855e8648085f6df49131fe5c8ce1fdb473756fdeb",
-    "bytes": 2693320,
+    "sha256": "9328639250565d38ce3f88b4b1d74abdd9bd250a1e9b4be12480bc321faeaeaa",
+    "bytes": 8417496,
     "meshes": 3,
     "materials": 1,
     "images": 3,
     "sourceFiles": [
       {
-        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/seadogs_compass/seadogs_compass_1k.gltf",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/seadogs_compass/seadogs_compass_2k.gltf",
         "size": 6060,
-        "md5": "0318994a5051b7db8510ba096f9b5f89"
+        "md5": "45347756defbdd18a01c7b9b35d9dbfa"
       },
       {
-        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/seadogs_compass/seadogs_compass_nor_gl_1k.jpg",
-        "size": 674750,
-        "md5": "2cd1f97104e1d1b0f31585d356ccf0b7"
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/seadogs_compass/seadogs_compass_nor_gl_2k.jpg",
+        "size": 2287933,
+        "md5": "813351849330218d5712ba3b89be851d"
       },
       {
-        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/seadogs_compass/seadogs_compass_diff_1k.jpg",
-        "size": 727504,
-        "md5": "187da0dfe1009489de22f0386296e617"
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/seadogs_compass/seadogs_compass_diff_2k.jpg",
+        "size": 2656812,
+        "md5": "61e5430fd8bd053f99b80360d8f51df3"
       },
       {
-        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/seadogs_compass/seadogs_compass_arm_1k.jpg",
-        "size": 901867,
-        "md5": "3a5bf5169a5360e13840818d5ae09f95"
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/seadogs_compass/seadogs_compass_arm_2k.jpg",
+        "size": 3083548,
+        "md5": "01e18617e12fb8d20f05e401043ec542"
       },
       {
         "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/seadogs_compass/seadogs_compass.bin",
@@ -885,7 +891,8 @@
     "originalAuthors": [
       "Benny Weimer"
     ],
-    "sourcePolycount": 11645
+    "sourcePolycount": 11645,
+    "textureResolution": "2k"
   },
   "monocoque-chair": {
     "provider": "Poly Haven",
@@ -936,21 +943,16 @@
     "sourceUrl": "https://polyhaven.com/a/rock_moss_set_01",
     "license": "CC0-1.0",
     "path": "/models/cc0/moss-stone-study.glb",
-    "sha256": "451599a92e375059fda4c11fc9265e35dde547df6dbc65a6f0572b4d72ae9e88",
-    "bytes": 1933008,
+    "sha256": "864ece45cf6cafeb7fab5ab65704b1810622ba411da2026ebad847a0a08eab2f",
+    "bytes": 3256512,
     "meshes": 6,
     "materials": 1,
     "images": 3,
     "sourceFiles": [
       {
-        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/rock_moss_set_01/rock_moss_set_01_1k.gltf",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/rock_moss_set_01/rock_moss_set_01_2k.gltf",
         "size": 9987,
-        "md5": "75113cc1c21806cca5d8badad4737af7"
-      },
-      {
-        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/rock_moss_set_01/rock_moss_set_01_nor_gl_1k.jpg",
-        "size": 209975,
-        "md5": "eb7ebd31ad08e78d0497900652ff1568"
+        "md5": "c45cebb55c848a11233126f691557ca0"
       },
       {
         "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/rock_moss_set_01/rock_moss_set_01.bin",
@@ -958,20 +960,26 @@
         "md5": "207a51c9f56d34732e9814bbf9cc07b1"
       },
       {
-        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/rock_moss_set_01/rock_moss_set_01_rough_1k.jpg",
-        "size": 82624,
-        "md5": "ed9d8a2c863262f76f881346e8047c6a"
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/rock_moss_set_01/rock_moss_set_01_diff_2k.jpg",
+        "size": 649415,
+        "md5": "d3e1292c9e34bd6b4a236698a1b41290"
       },
       {
-        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/rock_moss_set_01/rock_moss_set_01_diff_1k.jpg",
-        "size": 168099,
-        "md5": "b8742301e6b4bc5683d2de712e83f772"
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/rock_moss_set_01/rock_moss_set_01_nor_gl_2k.jpg",
+        "size": 840957,
+        "md5": "88be6d9cf2927a09182e2bfccc9b8b56"
+      },
+      {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/rock_moss_set_01/rock_moss_set_01_rough_2k.jpg",
+        "size": 293827,
+        "md5": "f7b3045b503fbde038598f8586ac25ef"
       }
     ],
     "originalAuthors": [
       "Kless Gyzen"
     ],
-    "sourcePolycount": 63127
+    "sourcePolycount": 63127,
+    "textureResolution": "2k"
   },
   "nested-side-table-pair": {
     "provider": "Poly Haven",
@@ -1151,31 +1159,31 @@
     "sourceUrl": "https://polyhaven.com/a/industrial_microscope",
     "license": "CC0-1.0",
     "path": "/models/cc0/precision-microscope.glb",
-    "sha256": "43c37280161bdecbc44b68c272ed30f7bdcc3e70829d0abf1b21d53de06bf867",
-    "bytes": 2454916,
+    "sha256": "bf0b65e9b0d84d5178ca0ca326f6784e7c49836389a9a16b3ab8de0633d485ef",
+    "bytes": 6754308,
     "meshes": 2,
     "materials": 1,
     "images": 3,
     "sourceFiles": [
       {
-        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/industrial_microscope/industrial_microscope_1k.gltf",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/industrial_microscope/industrial_microscope_2k.gltf",
         "size": 4270,
-        "md5": "472c893cc84e3f7e9f76454aba612e42"
+        "md5": "7969669edc525f0d3b1413a92ccc6399"
       },
       {
-        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/industrial_microscope/industrial_microscope_nor_gl_1k.jpg",
-        "size": 566472,
-        "md5": "2e3d69f1bf720fa98bd3c76708a0b471"
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/industrial_microscope/industrial_microscope_nor_gl_2k.jpg",
+        "size": 1834135,
+        "md5": "449a0e50705d1c3e35e7eaeeefadf168"
       },
       {
-        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/industrial_microscope/industrial_microscope_diff_1k.jpg",
-        "size": 508322,
-        "md5": "d98e729ea074d94a3a3e34050bc68a94"
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/industrial_microscope/industrial_microscope_diff_2k.jpg",
+        "size": 1642950,
+        "md5": "fa2a17151eee78684020e53f39af1573"
       },
       {
-        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/industrial_microscope/industrial_microscope_arm_1k.jpg",
-        "size": 775071,
-        "md5": "16d17224f4750da5f0c99c6ac8e1771b"
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/industrial_microscope/industrial_microscope_arm_2k.jpg",
+        "size": 2672170,
+        "md5": "f897aae19687e1d0684193f1322d44ff"
       },
       {
         "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/industrial_microscope/industrial_microscope.bin",
@@ -1186,7 +1194,8 @@
     "originalAuthors": [
       "Lukas Walzer"
     ],
-    "sourcePolycount": 16598
+    "sourcePolycount": 16598,
+    "textureResolution": "2k"
   },
   "professional-saute-pan": {
     "provider": "Poly Haven",
@@ -1194,42 +1203,43 @@
     "sourceUrl": "https://polyhaven.com/a/brass_pan_01",
     "license": "CC0-1.0",
     "path": "/models/cc0/professional-saute-pan.glb",
-    "sha256": "8a295a8db1f509fb3c25be3383f4a917aff3fe163b2ef28c2c0ca19bd05b6802",
-    "bytes": 1614972,
+    "sha256": "7720a95ed4574149c54a2aa570777bdcc7068de632b89f144a9a4a05e011e86f",
+    "bytes": 5315360,
     "meshes": 1,
     "materials": 1,
     "images": 3,
     "sourceFiles": [
       {
-        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/brass_pan_01/brass_pan_01_1k.gltf",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/brass_pan_01/brass_pan_01_2k.gltf",
         "size": 2676,
-        "md5": "4baf504c0b665858296de702f93beda5"
-      },
-      {
-        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/brass_pan_01/brass_pan_01_diff_1k.jpg",
-        "size": 595029,
-        "md5": "50d7fe9790c6ad162674e7b536ff3e49"
-      },
-      {
-        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/brass_pan_01/brass_pan_01_nor_gl_1k.jpg",
-        "size": 359170,
-        "md5": "a17f5ad48de5a433b793de3868580dc1"
-      },
-      {
-        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/brass_pan_01/brass_pan_01_arm_1k.jpg",
-        "size": 549721,
-        "md5": "3a01028fb8d35b065a02ed4f0e3a2414"
+        "md5": "901766290d5fbbfc9ed8e1ffd0cea38b"
       },
       {
         "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/brass_pan_01/brass_pan_01.bin",
         "size": 109336,
         "md5": "3099c59ef46a50380487ad9b92d4dfbd"
+      },
+      {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/brass_pan_01/brass_pan_01_nor_gl_2k.jpg",
+        "size": 1178554,
+        "md5": "cc86291331c23e69796a565256117199"
+      },
+      {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/brass_pan_01/brass_pan_01_diff_2k.jpg",
+        "size": 2020753,
+        "md5": "b669282b745cce90cbb3b464ed30bbc3"
+      },
+      {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/brass_pan_01/brass_pan_01_arm_2k.jpg",
+        "size": 2004998,
+        "md5": "1fe973f670ac0ef36c3d8c9bf32d43ab"
       }
     ],
     "originalAuthors": [
       "Rico Cilliers"
     ],
-    "sourcePolycount": 4340
+    "sourcePolycount": 4340,
+    "textureResolution": "2k"
   },
   "rangefinder-camera": {
     "provider": "Poly Haven",

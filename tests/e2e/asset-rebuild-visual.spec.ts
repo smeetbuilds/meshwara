@@ -39,6 +39,16 @@ const selections=[
   {slug:'falcon-study',title:'Falcon Study'},
   {slug:'hummingbird-study',title:'Hummingbird Study'},
   {slug:'greyhound-study',title:'Greyhound Study'},
+  {slug:'architect-desk-lamp',title:'Architect Desk Lamp'},
+  {slug:'bench-plane',title:'Bench Plane'},
+  {slug:'croissant-study',title:'Croissant Study'},
+  {slug:'fern-study',title:'Fern Study'},
+  {slug:'horse-bust',title:'Horse Bust'},
+  {slug:'lounge-chair',title:'Lounge Chair'},
+  {slug:'mechanical-compass',title:'Mechanical Compass'},
+  {slug:'moss-stone-study',title:'Moss Stone Study'},
+  {slug:'precision-microscope',title:'Precision Microscope'},
+  {slug:'professional-saute-pan',title:'Aged Brass Cooking Pan'},
 ] as const
 
 /**
